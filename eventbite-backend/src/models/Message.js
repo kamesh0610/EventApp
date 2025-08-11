@@ -1,0 +1,17 @@
+import mongoose from 'mongoose';
+
+const { Schema } = mongoose;
+
+const messageSchema = new Schema(
+  {
+    conversation: { type: Schema.Types.ObjectId, ref: 'Conversation', required: true, index: true },
+    sender: { type: Schema.Types.ObjectId, ref: 'User', required: true, index: true },
+    receiver: { type: Schema.Types.ObjectId, ref: 'User', required: true, index: true },
+    body: { type: String, required: true },
+    attachments: [{ type: String }],
+    readAt: { type: Date },
+  },
+  { timestamps: true }
+);
+
+export const Message = mongoose.model('Message', messageSchema);
